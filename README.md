@@ -200,10 +200,9 @@ set `emulationstation.menu.mode` to `merge` before the first sync.
 ## Releasing
 
 The repository is a WarpEngine `batocera` platform project: `.woodpecker.yaml` is
-the one-line marker, `scripts/ci-test.sh` checks the release (the engine compiles
-and says the version `metadata.json` does, shellcheck, the core pin) and
-`scripts/pack.sh` packs `dist/release.tar.gz` — the engine, the we-core tag
-`CORE_VERSION` pins and the installers. Bump `VERSION` in `store.py` and the
+the one-line marker; the pipeline checks the release with its own commands (the engine compiles
+and says the version `metadata.json` does, shellcheck, the core pin) and packs
+`dist/release.tar.gz` — the engine, the we-core tag `CORE_VERSION` pins and the installers. Bump `VERSION` in `store.py` and the
 `version` in `metadata.json` together, then tag `vX.Y.Z`: the pipeline publishes
 the release to the catalog, and the boxes take it on their next sync.
 
