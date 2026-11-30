@@ -380,7 +380,7 @@ this engine (we-core 2.0.0) and saved back.
 built into this image. (A ROM folder is a poorer test: it can be there with
 nothing behind it. The folders are the fallback when the file cannot be read.)
 
-The other WarpEngine platforms (`ebitengine`, `love`, `godot`, `bevy`,
+The other WarpEngine platforms (`ebitengine`, `love`, `godot`,
 `phaser`) ship `html` and per-OS zip archives, not a ROM a Batocera system
 launches, so they are not mapped by default. Adding one is a config edit:
 
@@ -397,7 +397,7 @@ system takes `.sh` launchers. Set `install` to `port` and point `system` at
 
 ```json
 "platforms": {
-  "bevy": {
+  "ebitengine": {
     "system": "ports",
     "install": "port",
     "kind": { "x86_64": "linux_x64", "aarch64": "linux_arm64" },
@@ -440,8 +440,8 @@ can be a map instead of a string. `*` is the fallback:
 
 ```json
 "platforms": {
-  "bevy": {
-    "system": "bevy",
+  "ebitengine": {
+    "system": "ebitengine",
     "kind": { "x86_64": "linux_x64", "aarch64": "linux_arm64" },
     "ext": ".zip",
     "enabled": true
@@ -452,7 +452,7 @@ can be a map instead of a string. `*` is the fallback:
 The engine reports the architecture it detected — `x86_64`, `aarch64`, `armhf`,
 `x86` — at the top of `list`, and `config` prints it as `detected_arch`. With no
 entry for the running machine and no `*`, the title is skipped and says so:
-`skipped bevydemo: bevy has no asset kind for aarch64`.
+`skipped ebitenginedemo: ebitengine has no asset kind for aarch64`.
 
 A platform is also skipped when the box does not have its system —
 `list` reports that as `skipped <name>: this box has no '<system>' system`.
