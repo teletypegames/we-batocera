@@ -376,6 +376,9 @@ calls it `cartridge`, and the store reads both. A box's own `config.json` that
 still says `"kind": "cartridge"` is rewritten to `package` on the first run of
 this engine (we-core 2.0.0) and saved back.
 
+The engine reads WECP api up to 9 (we-core 2.1.0): the `GET /api/software`
+envelope has the same shape in all of them.
+
 "Has" means declared in the box's own `es_systems.cfg` — an emulator that got
 built into this image. (A ROM folder is a poorer test: it can be there with
 nothing behind it. The folders are the fallback when the file cannot be read.)
