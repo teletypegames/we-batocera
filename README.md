@@ -29,6 +29,7 @@ a Batocera box
 "<store name>" ▸ "Update <store name>"
         │
         ├─ GET /api/software                        the whole catalog
+        ├─ GET /api/software/vocabulary             the named tags, for the badges
         ├─ keep platforms this box can run          c64 → c64, plus4 → cplus4, tic80 → tic80
         ├─ pick the newest non-dev release          that carries the right asset
         ├─ GET /api/download?path=<asset>           .prg / .tic into the store's folder
@@ -37,6 +38,11 @@ a Batocera box
         ├─ write es_systems_<id>.cfg                the store's menu entry
         └─ install the logo into the themes         so the entry is not borrowing one
 ```
+
+The description EmulationStation shows starts with the title's named tags as
+badges on a line of their own, `[Original] [AI-assisted]`, in the order and with
+the badge labels of the catalog's vocabulary (WarpEngine 11.6 and newer; from an
+older catalog the description is as it was).
 
 Python 3 standard library only — Batocera ships python3 and no pip.
 
@@ -196,6 +202,12 @@ are listed at the end of the run for you to delete or keep.
 
 `-n` shows the whole thing without doing any of it. To stay on the old layout,
 set `emulationstation.menu.mode` to `merge` before the first sync.
+
+## Tests
+
+```sh
+WE_CORE=../../engines/we-core python3 -I test_store.py -v   # WE_CORE: a we-core checkout, for warpstore.py
+```
 
 ## Releasing
 

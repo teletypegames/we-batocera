@@ -51,7 +51,7 @@ except ImportError:
              "(https://git.teletypegames.org/engines/we-core)")
 from warpstore import debug, die, log
 
-VERSION = "5.1.0"
+VERSION = "5.2.0"
 
 # EmulationStation's own files. The user config dir is where our es_systems
 # overlay goes; the shipped es_systems.cfg is what we read a system's launch
@@ -364,25 +364,77 @@ def layout(cfg):
 # --------------------------------------------------------------------------
 
 
-def accept_for_batocera(available_systems):
+def vocabulary_url(cfg):
+    """`GET /api/software/vocabulary`: the config may name it, else it sits under the catalog."""
+    api = cfg["store"]["api"]
+    path = api.get("vocabulary") or api["catalog"].rstrip("/") + "/vocabulary"
+    return ws.base_url(cfg) + "/" + path.lstrip("/")
+
+
+def fetch_tag_vocabulary(cfg):
+    """The catalog's named tags (WECP api 11), or [] from an engine without them.
+
+    A catalog that cannot say is no reason to stop a sync: the badges are left out.
+    """
+    url = vocabulary_url(cfg)
+    try:
+        body, _ = ws.http_get(cfg, url)
+        tags = json.loads(body.decode("utf-8")).get("tags")
+    except (urllib.error.URLError, OSError, ValueError, AttributeError) as exc:
+        debug(f"no tag vocabulary from {url}: {exc}")
+        return []
+    return tags if isinstance(tags, list) else []
+
+
+def tag_badges(vocabulary, tags):
+    """The badge labels of a software's `tags` (`{"origin": "adaptation"}`), in vocabulary order."""
+    if not isinstance(tags, dict) or not tags:
+        return []
+    badges = []
+    for tag in sorted(vocabulary, key=lambda t: t.get("position") or 0):
+        chosen = tags.get(tag.get("key"))
+        if not chosen:
+            continue
+        chosen = set(chosen) if isinstance(chosen, list) else {chosen}
+        for value in sorted(tag.get("values") or [], key=lambda v: v.get("position") or 0):
+            if value.get("key") in chosen:
+                label = value.get("badgeLabel") or value.get("label") or value.get("key")
+                badges.append(f"[{label}]")
+    return badges
+
+
+def badged_desc(vocabulary, sw):
+    """The description EmulationStation shows: the tag badges on its first line, then the text."""
+    desc = (sw.get("desc") or "").strip()
+    badges = " ".join(tag_badges(vocabulary, sw.get("tags")))
+    if not badges:
+        return desc
+    return f"{badges}\n{desc}" if desc else badges
+
+
+def accept_for_batocera(available_systems, vocabulary=None):
     """The adapter's veto: a title is installable if this box has its system.
 
     Returns the `accept` callback `warpstore.select_games` asks for. The scope a
     record belongs to is the ES system, which is also what its gamelist.xml is
-    keyed by.
+    keyed by. With the catalog's tag `vocabulary`, the description starts with
+    the title's tag badges.
     """
 
     def accept(spec, sw):
         system = spec["system"]
         if system not in available_systems:
             raise ws.Skip(f"this box has no '{system}' system")
-        return system, {"system": system, "install": spec.get("install", "rom")}
+        extras = {"system": system, "install": spec.get("install", "rom")}
+        if vocabulary:
+            extras["desc"] = badged_desc(vocabulary, sw)
+        return system, extras
 
     return accept
 
 
-def select_games(cfg, catalog, available_systems, host_info=None):
-    return ws.select_games(cfg, catalog, accept_for_batocera(available_systems), host_info)
+def select_games(cfg, catalog, available_systems, host_info=None, vocabulary=None):
+    return ws.select_games(cfg, catalog, accept_for_batocera(available_systems, vocabulary), host_info)
 
 
 def es_date(iso):
@@ -1514,7 +1566,7 @@ def perform_sync(cfg, names=None, dry_run=False):
             f"and no system folders under {roms_root(cfg)} — is it mounted?")
 
     catalog = ws.fetch_catalog(cfg, use_cache=True)
-    games, skipped = select_games(cfg, catalog, systems)
+    games, skipped = select_games(cfg, catalog, systems, vocabulary=fetch_tag_vocabulary(cfg))
     for reason in skipped:
         log(f"skipped {reason}")
 
