@@ -12,7 +12,7 @@ import unittest
 import urllib.error
 from unittest import mock
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 if os.environ.get("WE_CORE"):
     sys.path.insert(0, os.path.abspath(os.environ["WE_CORE"]))

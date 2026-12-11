@@ -206,7 +206,7 @@ set `emulationstation.menu.mode` to `merge` before the first sync.
 ## Tests
 
 ```sh
-WE_CORE=../../engines/we-core python3 -I test_store.py -v   # WE_CORE: a we-core checkout, for warpstore.py
+WE_CORE=../../engines/we-core python3 -I test/test_store.py -v   # WE_CORE: a we-core checkout, for warpstore.py
 ```
 
 ## Releasing
