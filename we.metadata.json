@@ -3,6 +3,7 @@
   "title": "WarpEngine for Batocera",
   "author": "Teletype Games",
   "desc": "The WarpEngine store engine for Batocera: puts a WarpEngine catalog's games into the box's ROM folders and EmulationStation, with its own menu entry, and keeps itself and them up to date.",
+  "site": "https://wiki.teletypegames.org/stores/we-batocera",
   "license": "MIT",
   "category": "store",
   "repo": "https://git.teletypegames.org/stores/we-batocera",
