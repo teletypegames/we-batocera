@@ -387,7 +387,7 @@ def fetch_tag_vocabulary(cfg):
 
 
 def tag_badges(vocabulary, tags):
-    """The badge labels of a software's `tags` (`{"origin": "adaptation"}`), in vocabulary order."""
+    """The badges (the values' abbreviations) of a software's `tags` (`{"origin": "adaptation"}`), in vocabulary order."""
     if not isinstance(tags, dict) or not tags:
         return []
     badges = []
@@ -398,7 +398,7 @@ def tag_badges(vocabulary, tags):
         chosen = set(chosen) if isinstance(chosen, list) else {chosen}
         for value in sorted(tag.get("values") or [], key=lambda v: v.get("position") or 0):
             if value.get("key") in chosen:
-                label = value.get("badgeLabel") or value.get("label") or value.get("key")
+                label = value.get("abbr") or value.get("badgeLabel") or value.get("label") or value.get("key")
                 badges.append(f"[{label}]")
     return badges
 

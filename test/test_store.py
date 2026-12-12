@@ -23,7 +23,7 @@ VOCABULARY = [
     {"key": "content", "label": "Content", "position": 2, "values": [
         {"key": "ai_generated", "label": "AI-generated content", "badgeLabel": "AI-generated", "abbr": "AI", "position": 1},
         {"key": "ai_assisted", "label": "AI-assisted content", "badgeLabel": "AI-assisted", "abbr": "AI/H", "position": 2},
-        {"key": "handwritten", "label": "Handwritten content", "badgeLabel": "Handmade", "abbr": "HAND", "position": 3},
+        {"key": "handwritten", "label": "Handwritten content", "badgeLabel": "Handmade", "position": 3},
     ]},
     {"key": "origin", "label": "Origin", "position": 1, "values": [
         {"key": "original", "label": "Original idea", "badgeLabel": "Original", "abbr": "ORIG", "position": 1},
@@ -48,7 +48,7 @@ CFG_SELECT = dict(CFG, catalog={"statuses": ["released"], "only": [], "exclude":
 class TagBadgesTest(unittest.TestCase):
     def test_badges_in_vocabulary_order(self):
         self.assertEqual(store.tag_badges(VOCABULARY, {"content": "ai_assisted", "origin": "adaptation"}),
-                         ["[Adaptation]", "[AI-assisted]"])
+                         ["[ADPT]", "[AI/H]"])
 
     def test_only_set_tags(self):
         self.assertEqual(store.tag_badges(VOCABULARY, {"content": "handwritten"}), ["[Handmade]"])
@@ -58,8 +58,8 @@ class TagBadgesTest(unittest.TestCase):
 
     def test_desc_first_line(self):
         sw = {"desc": " Co-op labyrinth for two. ", "tags": {"origin": "original", "content": "ai_assisted"}}
-        self.assertEqual(store.badged_desc(VOCABULARY, sw), "[Original] [AI-assisted]\nCo-op labyrinth for two.")
-        self.assertEqual(store.badged_desc(VOCABULARY, {"tags": {"origin": "original"}}), "[Original]")
+        self.assertEqual(store.badged_desc(VOCABULARY, sw), "[ORIG] [AI/H]\nCo-op labyrinth for two.")
+        self.assertEqual(store.badged_desc(VOCABULARY, {"tags": {"origin": "original"}}), "[ORIG]")
         self.assertEqual(store.badged_desc(VOCABULARY, {"desc": "Plain."}), "Plain.")
 
 
@@ -72,7 +72,7 @@ class SelectGamesTest(unittest.TestCase):
         games, _ = store.select_games(CFG_SELECT, self.CATALOG, {"c64"}, {"os": "linux", "arch": "x86_64"},
                                       vocabulary=VOCABULARY)
         descs = {g["name"]: g["desc"] for g in games}
-        self.assertEqual(descs, {"ariadne": "[Original] [AI-assisted]\nCo-op.", "hexium": "Hexagons."})
+        self.assertEqual(descs, {"ariadne": "[ORIG] [AI/H]\nCo-op.", "hexium": "Hexagons."})
 
     def test_older_engine_leaves_the_description(self):
         games, _ = store.select_games(CFG_SELECT, self.CATALOG, {"c64"}, {"os": "linux", "arch": "x86_64"},
