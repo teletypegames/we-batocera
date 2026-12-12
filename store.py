@@ -51,7 +51,7 @@ except ImportError:
              "(https://git.teletypegames.org/engines/we-core)")
 from warpstore import debug, die, log
 
-VERSION = "5.2.1"
+VERSION = "5.3.0"
 
 # EmulationStation's own files. The user config dir is where our es_systems
 # overlay goes; the shipped es_systems.cfg is what we read a system's launch
@@ -133,8 +133,12 @@ DEFAULT_CONFIG = {
         "config_dir": None,
     },
     "catalog": {
-        # Catalog `status` values worth installing. "development" is left out.
-        "statuses": ["released", "archived"],
+        # Which titles the store lists. The catalog applies its "clients" rule;
+        # allow/deny ("tag:value", passed on unread) narrow the store itself.
+        # The store counts on no status or category: another catalog may have neither.
+        "audience": "clients",
+        "allow": [],
+        "deny": [],
         # Restrict to one publisher (WarpEngine owner_id), null = whole catalog.
         "owner_id": None,
         # Software `name` allow/deny lists; empty allow list means "everything".

@@ -218,7 +218,7 @@ and says the version `we.metadata.json` does, shellcheck, the core pin) and pack
 `version` in `we.metadata.json` together, then tag `vX.Y.Z`: the pipeline publishes
 the release to the catalog, and the boxes take it on their next sync.
 
-A catalog decides the store's name, id, subfolder, statuses and logo on its
+A catalog decides the store's name, id, subfolder, listing rule and logo on its
 *Store Engines* admin page; pick a `store.id` and a `paths.subfolder` nobody else
 uses — they are what keeps two stores on the same box out of each other's way,
 and the id is what names the menu entry and its `es_systems` file.
@@ -360,7 +360,9 @@ stays a favourite across a sync.
 | `emulationstation.folder_name` | `WarpEngine Store` | `merge` mode only: display name of our folder inside the box's gamelist; `null` hides it |
 | `emulationstation.restart` | `true` | restart EmulationStation after a change |
 | `emulationstation.config_dir` | `null` → `/userdata/system/configs/emulationstation` | where ES keeps its user config |
-| `catalog.statuses` | `["released", "archived"]` | catalog `status` values to install |
+| `catalog.audience` | `clients` | the catalog's listing rule for its stores (`/api/software?audience=`); the store assumes no status or category |
+| `catalog.allow` / `catalog.deny` | `[]` | the store's own `tag:value` lists, passed to the catalog unread, in place of the audience |
+| `catalog.statuses` | — | only for an engine before WECP api 12, which filters by status: the store filters by this list itself |
 | `catalog.owner_id` | `null` | restrict to one publisher (`/api/software?owner_id=`) |
 | `catalog.only` / `catalog.exclude` | `[]` | software-name allow / deny lists |
 | `platforms` | c64, plus4, tic80 | platform → system, asset kind, extension, enabled; `install` picks ROM or Port, and the kind may be per-architecture |
