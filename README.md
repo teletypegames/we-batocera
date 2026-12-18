@@ -1,6 +1,6 @@
 # we-batocera — a Batocera store engine for WarpEngine sites
 
-Pulls games from a [WarpEngine](https://git.teletypegames.org/tools/warp_engine)
+Pulls games from a [WarpEngine](https://git.teletypegames.org/engines/warp_engine)
 catalog straight onto a Batocera box, with EmulationStation metadata and box art,
 and gives the store **its own entry in the EmulationStation menu**. Started from
 that entry on the device, or from the CLI over SSH.
